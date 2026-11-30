@@ -16,15 +16,14 @@ class ItemHomepage {
 class MyHomePage extends StatelessWidget {
   MyHomePage({super.key});
 
-  // Data diri mahasiswa (Di-hardcode sesuai kebutuhan tugas)
   final String npm = "2506624360";
   final String nama = "Muhammad Hasbi Assiddiq";
   final String kelas = "PBP A";
 
-  // Daftar item menu dengan implementasi pewarnaan modular
   final List<ItemHomepage> items = [
     ItemHomepage("Lihat Proyek", Icons.folder, Colors.blue),
     ItemHomepage("Tambah Proyek", Icons.add_circle, Colors.green),
+    ItemHomepage("Lihat Pengalaman", Icons.work, Colors.indigo),
     ItemHomepage("Tambah Pengalaman", Icons.work_history, Colors.teal),
     ItemHomepage("Hubungi Saya", Icons.contact_mail, Colors.purple),
     ItemHomepage("Logout", Icons.logout, Colors.red),
@@ -48,7 +47,6 @@ class MyHomePage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // Bagian InfoCard untuk menampilkan profil
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
@@ -72,7 +70,6 @@ class MyHomePage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 24.0),
-              // Bagian Grid untuk menampilkan menu navigasi
               GridView.count(
                 primary: false,
                 padding: const EdgeInsets.all(10),
