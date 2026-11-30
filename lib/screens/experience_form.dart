@@ -128,15 +128,17 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
     );
 
     try {
-      final created = await context
-          .read<ApiClient>()
-          .createExperience(newExperience, token: token);
+      final created = await context.read<ApiClient>().createExperience(
+        newExperience,
+        token: token,
+      );
       if (!mounted) return;
 
       final categoryLabel =
           _experienceCategories[created.category] ?? created.category;
-      final thumbnailText =
-          created.thumbnail.trim().isEmpty ? '-' : created.thumbnail.trim();
+      final thumbnailText = created.thumbnail.trim().isEmpty
+          ? '-'
+          : created.thumbnail.trim();
       final endDateText = (created.isOngoing || created.endedAt == null)
           ? 'Masih Berlangsung'
           : _formatDate(created.endedAt!);

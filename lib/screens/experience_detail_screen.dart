@@ -74,9 +74,10 @@ class _ExperienceDetailScreenState extends State<ExperienceDetailScreen> {
     });
 
     try {
-      await context
-          .read<ApiClient>()
-          .deleteExperience(experienceId, token: token);
+      await context.read<ApiClient>().deleteExperience(
+        experienceId,
+        token: token,
+      );
       if (!mounted) return;
 
       ScaffoldMessenger.of(context)
@@ -107,7 +108,9 @@ class _ExperienceDetailScreenState extends State<ExperienceDetailScreen> {
           ..hideCurrentSnackBar()
           ..showSnackBar(
             SnackBar(
-              content: Text('Gagal menghapus pengalaman (HTTP ${e.statusCode}).'),
+              content: Text(
+                'Gagal menghapus pengalaman (HTTP ${e.statusCode}).',
+              ),
               behavior: SnackBarBehavior.floating,
             ),
           );
@@ -214,9 +217,8 @@ class _ExperienceDetailScreenState extends State<ExperienceDetailScreen> {
             ],
             Text(
               experience.title,
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(context).textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8.0),
             Wrap(
@@ -250,18 +252,16 @@ class _ExperienceDetailScreenState extends State<ExperienceDetailScreen> {
                 const SizedBox(width: 6.0),
                 Text(
                   'Periode: ${_formatDate(experience.startedAt)} - $endText',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Colors.grey.shade700,
-                      ),
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: Colors.grey.shade700),
                 ),
               ],
             ),
             const Divider(height: 28.0),
             Text(
               'Deskripsi',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(context).textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8.0),
             Text(
