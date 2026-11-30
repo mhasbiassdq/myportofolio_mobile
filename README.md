@@ -1,3 +1,5 @@
+![CI](https://github.com/mhasbiassdq/myportofolio_mobile/actions/workflows/main.yaml/badge.svg)
+
 # Muhammad Hasbi Assiddiq - Portfolio (PBP Tugas 1)
 
 - **NPM:** 2506624360
@@ -14,13 +16,13 @@
 ### Tugas 1
 
 1. Pada Tutorial dan Tugas 1, Anda diberi kebebasan untuk menentukan tampilan dari website portofolio Anda. Saat Anda merancang struktur HTML yang digunakan, apakah Anda menggunakan elemen semantik HTML5 seperti `<section>`, `<article>`, atau `<aside>` ? Jika iya, bagaimana elemen tersebut membantu Anda dalam membuat *static web*? Jika tidak, mengapa tanpa elemen tersebut sudah memenuhi kebutuhan desain Anda?
-   - Ya, saya menggunakan elemen semantik seperti `<section>` untuk memisahkan bagian utama halaman dan `<article>` untuk membungkus kartu konten. Elemen ini membantu menyusun struktur *static web* yang bersih, mudah dibaca, dan memudahkan pengaturan CSS secara modular.
+  - Ya, saya menggunakan elemen semantik seperti `<section>` untuk memisahkan bagian utama halaman dan `<article>` untuk membungkus kartu konten. Elemen ini membantu menyusun struktur *static web* yang bersih, mudah dibaca, dan memudahkan pengaturan CSS secara modular.
 
 2. Ketika Anda mengatur CSS Anda agar tetap *responsive*, tantangan tata letak apa yang Anda temukan? Bagaimana Anda mengevaluasi elemen mana yang harus diubah posisinya atau diprioritaskan ukurannya saat berpindah dari tampilan desktop ke mobile?
-   - Tantangan utamanya adalah menjaga agar kartu konten tidak menumpuk atau terpotong di layar HP. Masalah ini diatasi dengan *responsive grid* (`grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))`) supaya tata letaknya otomatis menyesuaikan dan turun ke bawah secara vertikal pada layar kecil.
+- Tantangan utamanya adalah menjaga agar kartu konten tidak menumpuk atau terpotong di layar HP. Masalah ini diatasi dengan *responsive grid* (`grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))`) supaya tata letaknya otomatis menyesuaikan dan turun ke bawah secara vertikal pada layar kecil.
 
 3. Website yang Anda buat saat ini adalah *static web* murni. Batasan apa yang Anda rasakan saat mencoba menyajikan informasi pada portofolio Anda secara optimal? Berdasarkan batasan tersebut, fungsionalitas dinamis apa yang ingin Anda persiapkan dan tambahkan pada iterasi proyek selanjutnya?
-   - Batasan utamanya adalah seluruh konten masih tertulis manual di file HTML, sehingga pembaruan data memerlukan penyuntingan kode. Pada iterasi berikutnya, saya ingin menambahkan integrasi database menggunakan Django ORM dan *admin dashboard* agar konten portofolio bisa dikelola secara dinamis.
+- Batasan utamanya adalah seluruh konten masih tertulis manual di file HTML, sehingga pembaruan data memerlukan penyuntingan kode. Pada iterasi berikutnya, saya ingin menambahkan integrasi database menggunakan Django ORM dan *admin dashboard* agar konten portofolio bisa dikelola secara dinamis.
 
 ## AI Disclosure
 - **Peran AI:** AI dimanfaatkan sebagai *learning partner* atau tutor untuk berdiskusi mengenai konsep HTML/CSS, referensi perintah Git, dan struktur penulisan portofolio.
@@ -30,13 +32,13 @@
 ### Tugas 2
 
 1. Jelaskan alur yang terjadi ketika pengguna membuka halaman portofolio baru, mulai dari permintaan yang diterima proyek hingga data ditampilkan pada *browser*. Dalam jawabanmu, jelaskan peran `urls.py` proyek, `urls.py` aplikasi, *view*, model, dan *template*.
-   - Permintaan pertama diterima oleh `urls.py` level proyek, yang meneruskannya ke `urls.py` aplikasi `main` lewat `include()`. Di `main/urls.py`, path `"projects/"` dicocokkan ke *view* `show_projects`. *View* ini mengambil data lewat `Project.objects.all()`, memasukkannya ke `context`, lalu me-`render` `template` `projects.html`. Di *template*, data ditampilkan dengan perulangan `{% for %}`, dan hasil HTML-nya dikirim balik sebagai *response* ke *browser*.
+  - Permintaan pertama diterima oleh `urls.py` level proyek, yang meneruskannya ke `urls.py` aplikasi `main` lewat `include()`. Di `main/urls.py`, path `"projects/"` dicocokkan ke *view* `show_projects`. *View* ini mengambil data lewat `Project.objects.all()`, memasukkannya ke `context`, lalu me-`render` `template` `projects.html`. Di *template*, data ditampilkan dengan perulangan `{% for %}`, dan hasil HTML-nya dikirim balik sebagai *response* ke *browser*.
 
 2. Mengapa data untuk bagian portofolio baru sebaiknya disimpan pada model dan tidak ditulis langsung di dalam *template*? Jelaskan dampaknya terhadap kemudahan pemeliharaan dan pengembangan aplikasi.
-   - Karena kalau data ditulis langsung di *template* (*hardcoded*), setiap kali ada perubahan data saya harus edit file HTML dan deploy ulang. Kalau disimpan di model, data bisa diubah kapan saja lewat Django *admin* atau *shell* tanpa menyentuh kode *template* sama sekali, sehingga lebih mudah dipelihara dan tetap konsisten di semua halaman yang memakai data yang sama.
+- Karena kalau data ditulis langsung di *template* (*hardcoded*), setiap kali ada perubahan data saya harus edit file HTML dan deploy ulang. Kalau disimpan di model, data bisa diubah kapan saja lewat Django *admin* atau *shell* tanpa menyentuh kode *template* sama sekali, sehingga lebih mudah dipelihara dan tetap konsisten di semua halaman yang memakai data yang sama.
 
 3. Apa perbedaan fungsi `makemigrations` dan `migrate` pada Django? Berikan contoh perubahan model yang mengharuskanmu menjalankan kedua perintah tersebut.
-   - `makemigrations` membuat berkas migrasi berdasarkan perubahan yang terdeteksi di model, tanpa langsung mengubah database. `migrate` menerapkan berkas migrasi itu ke database sehingga skemanya benar-benar berubah. Contohnya saat saya menambahkan model `Project` baru — setelah nulis `class Project` di `models.py`, saya jalankan `makemigrations` untuk bikin file migrasinya, lalu `migrate` supaya tabelnya benar-benar terbentuk di database dan bisa mulai diisi data.
+- `makemigrations` membuat berkas migrasi berdasarkan perubahan yang terdeteksi di model, tanpa langsung mengubah database. `migrate` menerapkan berkas migrasi itu ke database sehingga skemanya benar-benar berubah. Contohnya saat saya menambahkan model `Project` baru — setelah nulis `class Project` di `models.py`, saya jalankan `makemigrations` untuk bikin file migrasinya, lalu `migrate` supaya tabelnya benar-benar terbentuk di database dan bisa mulai diisi data.
 
 ## AI Disclosure
 - **Peran AI:** AI digunakan sebagai *learning partner* untuk berdiskusi menyusun struktur model `Project`, alur *view*-*template* mengikuti pola `Experience` yang sudah ada, serta membantu menelusuri penyebab error saat pengisian data lewat *shell* (`ImportError`) dan konfigurasi `urls.py`.
@@ -46,13 +48,13 @@
 ### Tugas 3
 
 1. Jelaskan mengapa kita menggunakan ModelForm pada Django alih-alih membuat form HTML secara manual. Selain itu, jelaskan pula mengapa kita diwajibkan menambahkan {% csrf_token %} pada form tersebut!   
-   - Menggunakan ModelForm jauh lebih efisien karena Django secara otomatis membuatkan elemen input HTML (beserta validasinya) berdasarkan struktur model yang sudah ada (seperti Project atau Experience). Ini menghemat waktu, mencegah penulisan kode yang berulang, dan memudahkan penyimpanan data langsung ke database. Sementara itu, {% csrf_token %} sangat diwajibkan untuk keamanan dari serangan Cross-Site Request Forgery. Token unik ini berfungsi sebagai verifikasi keamanan untuk memastikan bahwa data (POST request) yang dikirim benar-benar berasal dari pengguna di situs web kita sendiri, bukan dari script jahat di situs web lain.
+  - Menggunakan ModelForm jauh lebih efisien karena Django secara otomatis membuatkan elemen input HTML (beserta validasinya) berdasarkan struktur model yang sudah ada (seperti Project atau Experience). Ini menghemat waktu, mencegah penulisan kode yang berulang, dan memudahkan penyimpanan data langsung ke database. Sementara itu, {% csrf_token %} sangat diwajibkan untuk keamanan dari serangan Cross-Site Request Forgery. Token unik ini berfungsi sebagai verifikasi keamanan untuk memastikan bahwa data (POST request) yang dikirim benar-benar berasal dari pengguna di situs web kita sendiri, bukan dari script jahat di situs web lain.
 
 2. Pada Tutorial 03, kita membahas format data JSON dan XML. Mengapa JSON lebih disukai dalam pengembangan aplikasi web modern dibandingkan XML?
-   - JSON (JavaScript Object Notation) lebih disukai karena sintaksnya jauh lebih ringan, ringkas, dan lebih mudah dibaca dibandingkan XML. XML cenderung boros karakter karena mengharuskan penulisan tag pembuka dan penutup di setiap data. Selain itu, JSON berakar dari JavaScript, sehingga data yang dikirim dalam format JSON bisa langsung diolah (parsing) secara native dan sangat cepat oleh sistem frontend web modern tanpa memerlukan alat konversi tambahan.
+- JSON (JavaScript Object Notation) lebih disukai karena sintaksnya jauh lebih ringan, ringkas, dan lebih mudah dibaca dibandingkan XML. XML cenderung boros karakter karena mengharuskan penulisan tag pembuka dan penutup di setiap data. Selain itu, JSON berakar dari JavaScript, sehingga data yang dikirim dalam format JSON bisa langsung diolah (parsing) secara native dan sangat cepat oleh sistem frontend web modern tanpa memerlukan alat konversi tambahan.
 
 3. Jelaskan alur yang terjadi saat kamu menggunakan fungsi view untuk mengembalikan data portofoliomu dalam bentuk JSON. Mengapa kita perlu melakukan proses serialization pada model Django sebelum datanya dikembalikan?
-   - Alurnya dimulai ketika klien (browser/Postman) melakukan request ke endpoint URL yang telah ditentukan (contoh: /api/experience/). URL tersebut mengarahkan request ke fungsi view (seperti get_experience_json). Di dalam view, aplikasi akan melakukan query ke database (misal: Experience.objects.all()). Data yang didapat ini masih berupa QuerySet (objek kompleks bawaan Python/Django). Di sinilah proses serialization diperlukan: kita harus mengubah objek kompleks tersebut menjadi format teks (seperti string JSON) agar datanya bisa dikirim melalui jaringan internet (protokol HTTP). Setelah diubah menjadi JSON, string tersebut dibungkus menggunakan HttpResponse dengan tipe konten application/json dan dikirimkan kembali sebagai response ke klien.
+- Alurnya dimulai ketika klien (browser/Postman) melakukan request ke endpoint URL yang telah ditentukan (contoh: /api/experience/). URL tersebut mengarahkan request ke fungsi view (seperti get_experience_json). Di dalam view, aplikasi akan melakukan query ke database (misal: Experience.objects.all()). Data yang didapat ini masih berupa QuerySet (objek kompleks bawaan Python/Django). Di sinilah proses serialization diperlukan: kita harus mengubah objek kompleks tersebut menjadi format teks (seperti string JSON) agar datanya bisa dikirim melalui jaringan internet (protokol HTTP). Setelah diubah menjadi JSON, string tersebut dibungkus menggunakan HttpResponse dengan tipe konten application/json dan dikirimkan kembali sebagai response ke klien.
 
 ## AI Disclosure
 - **Peran AI:** AI digunakan sebagai pair programmer untuk berdiskusi memahami sintaks ModelForm, logika pengambilan data berdasarkan ID untuk fitur Update (penggunaan instance), serta membantu merancang struktur Pop-up Modal HTML untuk konfirmasi penghapusan data.
@@ -66,17 +68,17 @@
 Dalam mengerjakan Tugas 4 ini, saya menggunakan bantuan **Google Gemini** sebagai teman diskusi untuk membantu memecahkan masalah (*troubleshooting*) dan memahami konsep.
 
 **Bagian yang dibantu AI:**
-* **Session & Cookies:** AI membantu menjelaskan alur kerja *cookie* untuk fitur `last_login` dan cara menghapusnya saat *logout*.
-* **Zona Waktu:** Membantu memperbaiki masalah perbedaan jam antara *server* dan waktu lokal dengan mengarahkan saya mengubah konfigurasi `TIME_ZONE` di `settings.py`.
-* **Hak Akses (Otorisasi):** Memberi petunjuk langkah demi langkah cara membatasi akses di `views.py` menggunakan `@login_required`, serta panduan mengatur grup *Editor* melalui antarmuka Django Admin.
-* **Fitur Star:** Membantu merumuskan logika relasi *database* (`ManyToManyField`) dan cara kerja *toggle star* pada *backend*.
+- **Session & Cookies:** AI membantu menjelaskan alur kerja *cookie* untuk fitur `last_login` dan cara menghapusnya saat *logout*.
+- **Zona Waktu:** Membantu memperbaiki masalah perbedaan jam antara *server* dan waktu lokal dengan mengarahkan saya mengubah konfigurasi `TIME_ZONE` di `settings.py`.
+- **Hak Akses (Otorisasi):** Memberi petunjuk langkah demi langkah cara membatasi akses di `views.py` menggunakan `@login_required`, serta panduan mengatur grup *Editor* melalui antarmuka Django Admin.
+- **Fitur Star:** Membantu merumuskan logika relasi *database* (`ManyToManyField`) dan cara kerja *toggle star* pada *backend*.
 
 **Strategi Prompting & Penyesuaian Manual:**
 Saya menggunakan AI secara bertahap (*step-by-step*). Setiap kali menemui *error* atau kebingungan, saya memberikan *screenshot* masalah atau potongan kode saya kepada AI, lalu meminta penjelasan letak kesalahannya.
 
 Walaupun sangat membantu, kode dari AI jarang bisa langsung di-*copy-paste* 100%. Ada beberapa penyesuaian manual yang harus saya lakukan:
-* AI sering tidak tahu struktur letak file HTML saya, jadi saya harus menyesuaikan sendiri lokasi penempatan *template tag* agar tampilan web tidak berantakan.
-* Sesekali ada karakter yang berlebih dari jawaban AI (seperti kelebihan tanda kurung), sehingga saya tetap harus melakukan *debugging* dan membaca ulang logika kodenya untuk memperbaiki *syntax error*.
+- AI sering tidak tahu struktur letak file HTML saya, jadi saya harus menyesuaikan sendiri lokasi penempatan *template tag* agar tampilan web tidak berantakan.
+- Sesekali ada karakter yang berlebih dari jawaban AI (seperti kelebihan tanda kurung), sehingga saya tetap harus melakukan *debugging* dan membaca ulang logika kodenya untuk memperbaiki *syntax error*.
 
 ### Tugas 5
 
@@ -106,9 +108,9 @@ Pendekatan pasif tersebut terbukti gagal total ketika aplikasi saya mengalami *I
 
 **3. Transisi ke "Learning Coach" & Perbaikan Manual (REVISE & LEARN)**
 Setelah menyadari batasan AI, saya mengubah pola *prompting* saya. Alih-alih meminta kode instan, saya meminta petunjuk (*hint*), evaluasi logika, dan penjelasan konsep (Fase *Revise & Learn*). Berikut adalah integrasi dan perbaikan manual tingkat lanjut yang saya lakukan setelah berdiskusi dengan AI:
-*   **Restrukturisasi UI/UX (DOM Mapping):** Logika *render* HTML DOM yang dihasilkan AI awalnya menggunakan struktur div generik yang merusak desain. Saya secara manual membedah variabel JSON tersebut dan memetakannya kembali ke dalam arsitektur kelas CSS `retro-window`, `title-bar`, dan sistem *grid* tema Y2K portofolio saya untuk memastikan konsistensi antarmuka.
-*   **Layer Keamanan XSS Ganda:** AI menyarankan fungsi manipulasi Regex `escapeHTML` di sisi *client/JavaScript*. Setelah mempelajari fungsinya, saya memutuskan untuk menerapkan pertahanan ganda, yaitu membersihkan *input* di sisi *backend* menggunakan `strip_tags` pada *ModelForm* Django, sekaligus melakukan *escaping* di sisi *frontend* saat *rendering* AJAX.
-*   **Integrasi Toast Dinamis:** Saya menolak menggunakan *default* `alert()` browser dari *output* mentah AI, dan memodifikasi *Promise resolver* pada `fetch()` untuk memicu komponen `showToast()` dari tutorial sebelumnya agar interaksi pengguna jauh lebih profesional.
+- **Restrukturisasi UI/UX (DOM Mapping):** Logika *render* HTML DOM yang dihasilkan AI awalnya menggunakan struktur div generik yang merusak desain. Saya secara manual membedah variabel JSON tersebut dan memetakannya kembali ke dalam arsitektur kelas CSS `retro-window`, `title-bar`, dan sistem *grid* tema Y2K portofolio saya untuk memastikan konsistensi antarmuka.
+- **Layer Keamanan XSS Ganda:** AI menyarankan fungsi manipulasi Regex `escapeHTML` di sisi *client/JavaScript*. Setelah mempelajari fungsinya, saya memutuskan untuk menerapkan pertahanan ganda, yaitu membersihkan *input* di sisi *backend* menggunakan `strip_tags` pada *ModelForm* Django, sekaligus melakukan *escaping* di sisi *frontend* saat *rendering* AJAX.
+- **Integrasi Toast Dinamis:** Saya menolak menggunakan *default* `alert()` browser dari *output* mentah AI, dan memodifikasi *Promise resolver* pada `fetch()` untuk memicu komponen `showToast()` dari tutorial sebelumnya agar interaksi pengguna jauh lebih profesional.
 
 **Kesimpulan:**
 Tugas ini menyadarkan saya bahwa jika AI hanya digunakan untuk memberi jawaban tercepat, saya tidak benar-benar belajar, melainkan hanya mahir dalam merangkai pertanyaan (prompt). Memposisikan AI sebagai *Learning Coach* untuk berdiskusi, memberikan *hint*, dan memberikan umpan balik atas *trial-and-error* mandiri adalah metode paling efektif untuk membangun pemahaman yang solid.
@@ -216,20 +218,6 @@ AI sangat membantu dalam memberikan kerangka (*boilerplate*) awal dan ide penyel
 - **Minggu 1 (Tugas 7):** Inisialisasi proyek `myportofolio_mobile`, konfigurasi tema Material 3 (`ColorScheme.fromSeed`), pembuatan kartu profil (`InfoCard`), serta menu *grid* interaktif (`ItemCard`) dengan umpan balik `SnackBar`.
 - **Minggu 2 (Tugas 8):** Implementasi navigasi `LeftDrawer`, pembuatan halaman formulir `ExperienceFormPage` beserta validator modular `ExperienceValidators` yang selaras dengan model Django `Experience`, integrasi `showDatePicker()` dan `SwitchListTile`, dialog ringkasan `AlertDialog`, serta *refactoring* struktur direktori ke `lib/screens/`, `lib/widgets/`, dan `lib/utils/`.
 
-**Instruksi Menjalankan Aplikasi Flutter:**
-1. Masuk ke direktori proyek mobile (`cd myportofolio_mobile`).
-2. Unduh seluruh dependensi Flutter (`flutter pub get`).
-3. Jalankan pemeriksaan statis kode (`flutter analyze`).
-4. Jalankan aplikasi pada peramban atau emulator (`flutter run -d chrome`).
-
----
-
-### Tugas 8: Flutter Navigation, Layouts, Forms, and Input Elements
-
-#### Progres Mingguan & Cara Menjalankan Aplikasi Mobile
-- **Minggu 1 (Tugas 7):** Inisialisasi proyek `myportofolio_mobile`, konfigurasi tema Material 3 (`ColorScheme.fromSeed`), pembuatan kartu profil (`InfoCard`), serta menu *grid* interaktif (`ItemCard`) dengan umpan balik `SnackBar`.
-- **Minggu 2 (Tugas 8):** Implementasi navigasi `LeftDrawer`, pembuatan halaman formulir `ExperienceFormPage` beserta validator modular `ExperienceValidators` yang selaras dengan model Django `Experience`, integrasi `showDatePicker()` dan `SwitchListTile`, dialog ringkasan `AlertDialog`, serta *refactoring* struktur direktori ke `lib/screens/`, `lib/widgets/`, dan `lib/utils/`.
-
 **Cara Menjalankan Proyek Mobile:**
 1. Masuk ke direktori proyek mobile (`cd myportofolio_mobile`).
 2. Install seluruh dependensi Flutter (`flutter pub get`).
@@ -239,34 +227,34 @@ AI sangat membantu dalam memberikan kerangka (*boilerplate*) awal dan ide penyel
 #### Tugas 8
 
 1. **Perbedaan `Navigator.push()`, `Navigator.pushReplacement()`, dan `Navigator.pop()`:**
-   - `Navigator.push()` menambahkan *route* (halaman) baru ke puncak tumpukan (*top of stack*) tanpa menghapus halaman sebelumnya, sehingga pengguna tetap bisa kembali ke halaman asal menggunakan tombol *Back* bawaan perangkat.
-   - `Navigator.pushReplacement()` menggantikan *route* yang sedang aktif di puncak *stack* dengan *route* baru sehingga halaman sebelumnya langsung dihapus dari riwayat tumpukan navigasi.
-   - `Navigator.pop()` menghapus *route* yang sedang berada di puncak *stack* dan mengembalikan tampilan ke *route* tepat di bawahnya.
-   - Untuk membuka formulir dari kartu aksi pada beranda (`ItemCard`), metode yang digunakan adalah `Navigator.push()` menuju `ExperienceFormPage` maupun `ProjectFormPage` agar tombol *Back* sistem tetap berfungsi untuk kembali ke `MyHomePage`. Sementara itu, opsi **Home** pada `LeftDrawer` menggunakan `Navigator.pushReplacement()` ke `MyHomePage()` supaya layar formulir yang sedang dibuka langsung digantikan oleh beranda tanpa menumpuk riwayat layar berulang kali.
+  - `Navigator.push()` menambahkan *route* (halaman) baru ke puncak tumpukan (*top of stack*) tanpa menghapus halaman sebelumnya, sehingga pengguna tetap bisa kembali ke halaman asal menggunakan tombol *Back* bawaan perangkat.
+  - `Navigator.pushReplacement()` menggantikan *route* yang sedang aktif di puncak *stack* dengan *route* baru sehingga halaman sebelumnya langsung dihapus dari riwayat tumpukan navigasi.
+  - `Navigator.pop()` menghapus *route* yang sedang berada di puncak *stack* dan mengembalikan tampilan ke *route* tepat di bawahnya.
+  - Untuk membuka formulir dari kartu aksi pada beranda (`ItemCard`), metode yang digunakan adalah `Navigator.push()` menuju `ExperienceFormPage` maupun `ProjectFormPage` agar tombol *Back* sistem tetap berfungsi untuk kembali ke `MyHomePage`. Sementara itu, opsi **Home** pada `LeftDrawer` menggunakan `Navigator.pushReplacement()` ke `MyHomePage()` supaya layar formulir yang sedang dibuka langsung digantikan oleh beranda tanpa menumpuk riwayat layar berulang kali.
 
 2. **Peran `Scaffold`, `AppBar`, dan `Drawer` dalam Menjaga Konsistensi Struktur Halaman:**
-   - `Scaffold` menyediakan kerangka tata letak dasar Material Design yang seragam pada setiap layar (`MyHomePage`, `ProjectFormPage`, dan `ExperienceFormPage`). `AppBar` menjaga penempatan judul halaman dan tombol pembuka menu di bagian atas layar tetap konsisten, sedangkan `LeftDrawer` dipisahkan menjadi komponen *reusable* di `lib/widgets/left_drawer.dart` yang dipasang ke properti `drawer` di setiap `Scaffold` sehingga daftar navigasi antarlayar selalu identik.
-   - **Contoh penggunaan warna tema di lebih dari satu halaman:** Penggunaan `Theme.of(context).colorScheme.primary` (yang diturunkan dari *seed color* `Colors.indigo` pada `MyApp`) sebagai `backgroundColor` pada `AppBar` di `MyHomePage` dan `ExperienceFormPage`, warna latar `DrawerHeader` di `LeftDrawer`, serta warna tombol utama **Simpan**.
+- `Scaffold` menyediakan kerangka tata letak dasar Material Design yang seragam pada setiap layar (`MyHomePage`, `ProjectFormPage`, dan `ExperienceFormPage`). `AppBar` menjaga penempatan judul halaman dan tombol pembuka menu di bagian atas layar tetap konsisten, sedangkan `LeftDrawer` dipisahkan menjadi komponen *reusable* di `lib/widgets/left_drawer.dart` yang dipasang ke properti `drawer` di setiap `Scaffold` sehingga daftar navigasi antarlayar selalu identik.
+  - **Contoh penggunaan warna tema di lebih dari satu halaman:** Penggunaan `Theme.of(context).colorScheme.primary` (yang diturunkan dari *seed color* `Colors.indigo` pada `MyApp`) sebagai `backgroundColor` pada `AppBar` di `MyHomePage` dan `ExperienceFormPage`, warna latar `DrawerHeader` di `LeftDrawer`, serta warna tombol utama **Simpan**.
 
 3. **Alasan Pemilihan Tata Letak Formulir serta Peran *Widget* Pengatur Jarak dan Penggulir:**
-   - Tata letak vertikal satu kolom (`Column` dengan `CrossAxisAlignment.stretch`) dipilih karena selaras dengan orientasi layar ponsel yang memanjang secara vertikal, memudahkan pengguna memindai urutan kolom dari atas ke bawah, serta menjaga proporsi lebar kolom dan tombol pada berbagai ukuran layar.
-   - Ketika ruang layar terbatas (seperti pada layar ponsel sempit atau saat *keyboard* virtual muncul), *widget* pengatur jarak (`Padding` dan `SizedBox`) memberikan ruang napas yang jelas antar-`TextFormField`, pesan *error* validasi, dan tombol aksi agar tidak saling bertumpuk. Di sisi lain, `SingleChildScrollView` membungkus seluruh isi `Form` sehingga halaman tetap dapat di-*scroll* secara vertikal dan tombol **Simpan** selalu terjangkau pengguna.
+- Tata letak vertikal satu kolom (`Column` dengan `CrossAxisAlignment.stretch`) dipilih karena selaras dengan orientasi layar ponsel yang memanjang secara vertikal, memudahkan pengguna memindai urutan kolom dari atas ke bawah, serta menjaga proporsi lebar kolom dan tombol pada berbagai ukuran layar.
+  - Ketika ruang layar terbatas (seperti pada layar ponsel sempit atau saat *keyboard* virtual muncul), *widget* pengatur jarak (`Padding` dan `SizedBox`) memberikan ruang napas yang jelas antar-`TextFormField`, pesan *error* validasi, dan tombol aksi agar tidak saling bertumpuk. Di sisi lain, `SingleChildScrollView` membungkus seluruh isi `Form` sehingga halaman tetap dapat di-*scroll* secara vertikal dan tombol **Simpan** selalu terjangkau pengguna.
 
 4. **Peran `GlobalKey<FormState>`, `validator`, dan `validate()` saat Tombol Simpan Ditekan:**
-   - `GlobalKey<FormState>` (`_formKey`) berfungsi sebagai kunci referensi unik untuk mengakses dan mengelola *state* internal *widget* `Form` dari luar *widget tree*-nya.
-   - `validator` adalah fungsi pemeriksaan pada tiap kolom (dimodularisasi dalam kelas `ExperienceValidators`) yang mengevaluasi kelayakan data masukan dan mengembalikan pesan *error* jika aturan tidak terpenuhi.
-   - Ketika tombol **Simpan** ditekan, `_formKey.currentState!.validate()` memicu eksekusi seluruh fungsi `validator` di dalam `Form` secara bersamaan. Jika seluruh kolom valid (`null`), `showDialog()` akan menampilkan `AlertDialog` ringkasan isian, sedangkan jika ada yang tidak valid, pesan *error* langsung ditampilkan di bawah kolom terkait.
-   - **Contoh nilai yang ditolak validasi:** Memasukkan *string* berisi spasi saja (`"   "`) pada **Judul Pengalaman** ditolak oleh `ExperienceValidators.validateTitle` (`value.trim().isEmpty`) dengan pesan `"Judul pengalaman tidak boleh kosong!"`, atau mengisi tautan tanpa skema seperti `"github.com/hasbi"` pada **URL Thumbnail** ditolak oleh `ExperienceValidators.validateThumbnailUrl` (`Uri.tryParse`).
-   - **Mengapa pemilihan jenis *input* atau papan ketik saja belum cukup:** Pengaturan seperti `TextInputType.url` atau `readOnly: true` hanya mengatur tata letak *keyboard* virtual dan tidak mencegah pengguna melakukan *paste* teks berformat salah, mengosongkan kolom wajib, mengisi spasi kosong, atau melampaui batas `max_length: 255` pada model Django `Experience`. Validasi terprogram tetap diperlukan untuk menjamin integritas data.
+- `GlobalKey<FormState>` (`_formKey`) berfungsi sebagai kunci referensi unik untuk mengakses dan mengelola *state* internal *widget* `Form` dari luar *widget tree*-nya.
+  - `validator` adalah fungsi pemeriksaan pada tiap kolom (dimodularisasi dalam kelas `ExperienceValidators`) yang mengevaluasi kelayakan data masukan dan mengembalikan pesan *error* jika aturan tidak terpenuhi.
+  - Ketika tombol **Simpan** ditekan, `_formKey.currentState!.validate()` memicu eksekusi seluruh fungsi `validator` di dalam `Form` secara bersamaan. Jika seluruh kolom valid (`null`), `showDialog()` akan menampilkan `AlertDialog` ringkasan isian, sedangkan jika ada yang tidak valid, pesan *error* langsung ditampilkan di bawah kolom terkait.
+  - **Contoh nilai yang ditolak validasi:** Memasukkan *string* berisi spasi saja (`"   "`) pada **Judul Pengalaman** ditolak oleh `ExperienceValidators.validateTitle` (`value.trim().isEmpty`) dengan pesan `"Judul pengalaman tidak boleh kosong!"`, atau mengisi tautan tanpa skema seperti `"github.com/hasbi"` pada **URL Thumbnail** ditolak oleh `ExperienceValidators.validateThumbnailUrl` (`Uri.tryParse`).
+  - **Mengapa pemilihan jenis *input* atau papan ketik saja belum cukup:** Pengaturan seperti `TextInputType.url` atau `readOnly: true` hanya mengatur tata letak *keyboard* virtual dan tidak mencegah pengguna melakukan *paste* teks berformat salah, mengosongkan kolom wajib, mengisi spasi kosong, atau melampaui batas `max_length: 255` pada model Django `Experience`. Validasi terprogram tetap diperlukan untuk menjamin integritas data.
 
 #### AI Disclosure & Analisis Kritis Pembelajaran (Tugas 8)
 
 - **Tools yang Digunakan:** Google Gemini sebagai *pair-programmer* dan *learning coach*.
 - **Strategi & Log Prompting:**
   Saya menerapkan pendekatan bertahap (*incremental development*) dengan menyertakan definisi `models.py` dari proyek Django sebelumnya agar struktur formulir Flutter sinkron dengan skema basis data. Contoh *prompt* yang digunakan:
-  - *"Ini models.py Django saya untuk Experience (`title`, `description`, `category`, `thumbnail`, `started_at`, `ended_at`). Buatkan validator modular terpisah di Dart yang memeriksa spasi kosong, panjang maksimal 255 karakter, format URL opsional, dan urutan tanggal."*
-  - *"Bagaimana cara menggabungkan `showDatePicker()` dan `SwitchListTile` untuk status masih berlangsung pada `StatefulWidget` agar tanggal selesai otomatis dibersihkan dan tidak divalidasi saat status aktif?"*
-  - *"Jelaskan perbedaan perilaku stack antara `Navigator.push()` pada kartu aksi beranda dan `Navigator.pushReplacement()` pada `LeftDrawer`."*
+- *"Ini models.py Django saya untuk Experience (`title`, `description`, `category`, `thumbnail`, `started_at`, `ended_at`). Buatkan validator modular terpisah di Dart yang memeriksa spasi kosong, panjang maksimal 255 karakter, format URL opsional, dan urutan tanggal."*
+- *"Bagaimana cara menggabungkan `showDatePicker()` dan `SwitchListTile` untuk status masih berlangsung pada `StatefulWidget` agar tanggal selesai otomatis dibersihkan dan tidak divalidasi saat status aktif?"*
+- *"Jelaskan perbedaan perilaku stack antara `Navigator.push()` pada kartu aksi beranda dan `Navigator.pushReplacement()` pada `LeftDrawer`."*
 - **Analisis Kritis Keterbatasan AI:**
   1. **Properti Widget yang Usang (*Deprecated*):** Pada saran awal `DropdownButtonFormField`, AI masih menggunakan properti `value` yang sudah berstatus *deprecated* pada versi Flutter terbaru dan memicu peringatan di linter.
   2. **Keterikatan Logika (*Tight Coupling*):** Draf awal AI meletakkan seluruh fungsi validasi langsung di dalam metode `build()` pada `ExperienceFormPage`, sehingga membuat file layar terlalu panjang dan sulit dirawat.
@@ -276,5 +264,85 @@ AI sangat membantu dalam memberikan kerangka (*boilerplate*) awal dan ide penyel
   - Memisahkan seluruh logika validasi ke kelas `ExperienceValidators` di `lib/utils/experience_validators.dart` serta menambahkan `dispose()` untuk kelima `TextEditingController`.
   - Melakukan pengujian manual pada *browser* Chrome dengan simulasi ukuran layar ponsel sempit untuk memastikan pesan *error* muncul saat kolom wajib dikosongkan, `AlertDialog` menampilkan ringkasan lengkap saat valid, dan tombol **Simpan** tetap terjangkau saat di-*scroll*, lalu memverifikasi dengan `flutter analyze` hingga bebas isu (*No issues found*).
 
-Link Chat Ai:
+Link Chat AI (Tugas 8):
 https://share.gemini.google/PHPtncLiDk2J
+
+---
+
+### Tugas 9: Flutter Backend Integration, Authentication, and CI/CD
+
+#### Progres Mingguan & Integrasi Backend
+- **Minggu 3 (Tugas 9):** Integrasi penuh fitur `Experience` ke backend Django REST Framework (`/api/v1/experiences/`) menggunakan model `@JsonSerializable`, perluasan `ApiClient` untuk `GET`, `POST`, dan fitur ekstra `DELETE` terautentikasi, pembuatan `ExperienceListScreen` (`FutureBuilder` + `RefreshIndicator`) dan `ExperienceDetailScreen`, *refactor* `ExperienceFormPage` dengan *route guard* `ensureLoggedIn(context)` dan penanganan `HTTP 401`, pengujian otomatis `MockClient` pada `test/api_client_test.dart`, serta *pipeline* CI/CD GitHub Actions (`very_good_workflows` + unggah artefak `app-release-apk`).
+
+#### Setup & Menjalankan Aplikasi (End-to-End)
+
+**Prasyarat & Tautan Backend:**
+- Flutter SDK (`stable`)
+- Repositori backend Django: [https://github.com/mhasbiassdq/myportofolio](https://github.com/mhasbiassdq/myportofolio)
+- URL deployment PWS: [http://muhammad.hasbi52.pws.cs.ui.ac.id/](http://muhammad.hasbi52.pws.cs.ui.ac.id/)
+
+**Langkah Instalasi & Pengujian:**
+1. Pasang seluruh dependensi Flutter:
+   ```bash
+   flutter pub get
+   ```
+2. Hasilkan berkas serialisasi JSON (`*.g.dart`) menggunakan `build_runner`:
+   ```bash
+   dart run build_runner build --delete-conflicting-outputs
+   ```
+3. Jalankan aplikasi dengan menentukan alamat backend melalui `--dart-define=API_BASE_URL`:
+   - **Android Emulator** (bawaan `http://10.0.2.2:8000`):
+     ```bash
+     flutter run
+     ```
+   - **Chrome / Web** terhadap server Django lokal:
+     ```bash
+     flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000
+     ```
+     *(Jika pemuatan CanvasKit dari CDN terkendala jaringan, tambahkan flag `--no-web-resources-cdn`.)*
+   - **Terhadap server PWS:**
+     ```bash
+     flutter run -d chrome --dart-define=API_BASE_URL=[http://muhammad.hasbi52.pws.cs.ui.ac.id](http://muhammad.hasbi52.pws.cs.ui.ac.id)
+     ```
+4. Jalankan pemeriksaan format, analisis statis, dan pengujian otomatis:
+   ```bash
+   dart format --output=none --set-exit-if-changed .
+   flutter analyze
+   flutter test
+   ```
+
+#### Assignment 9
+
+1. **Mengapa kita menggunakan `@JsonSerializable(fieldRename: FieldRename.snake)` dan `@JsonKey(includeToJson: false)` alih-alih mengirim `Map<String, dynamic>` mentah dari widget?**
+   Menggunakan kelas model bertipe kuat dengan `@JsonSerializable(fieldRename: FieldRename.snake)` jauh lebih aman daripada merakit `Map<String, dynamic>` mentah langsung di dalam widget. Penamaan properti di Dart mengikuti konvensi `camelCase` seperti `startedAt` dan `endedAt`, sedangkan serializer Django REST Framework menggunakan `snake_case` seperti `started_at` dan `ended_at`. Dengan `FieldRename.snake`, pemetaan nama kunci dilakukan secara otomatis oleh `build_runner` pada waktu kompilasi sehingga kesalahan ketik kunci string tidak lagi lolos sampai *runtime*. Sementara itu, `@JsonKey(includeToJson: false)` memastikan field yang hanya ditetapkan atau dihitung oleh server, seperti `id` (UUID) dan `isOngoing` (`is_ongoing`), tidak ikut dikirim di dalam body permintaan `POST`.
+
+   Satu bug nyata yang dicegah pada model `Experience` adalah pengiriman kunci `startedAt` alih-alih `started_at` atau ikut terkirimnya `id: null` saat membuat entri baru. Jika kunci `startedAt` dikirim mentah lewat `Map`, DRF akan mengembalikan `HTTP 400 Bad Request` karena field wajib `started_at` dianggap kosong. Selain itu, dengan fungsi helper pemformatan pada anotasi `@JsonKey`, objek `DateTime` otomatis dikonversi ke format `YYYY-MM-DD` agar selalu selaras dengan `DateField` milik Django.
+
+2. **Mengapa `Future` untuk `FutureBuilder` harus diinisialisasi di dalam `initState()` alih-alih `build()`, dan mengapa `ApiClient` sebaiknya melempar `ApiException` daripada mengembalikan `null`?**
+   Metode `build()` di Flutter dapat dipanggil berulang kali oleh framework setiap kali terjadi perubahan state, rotasi layar, animasi, atau pembukaan dialog. Jika pemanggilan `apiClient.getExperiences()` diletakkan langsung di dalam `build()`, setiap kali widget dirender ulang aplikasi akan memicu permintaan HTTP baru ke server secara terus-menerus, mengakibatkan tampilan berkedip kembali ke indikator *loading* dan memboroskan jaringan. Dengan menyimpan referensi `Future` di dalam `initState()` dan hanya menggantinya secara eksplisit lewat `_reload()` (misalnya saat *pull-to-refresh* atau menekan tombol **Retry**), permintaan HTTP hanya dijalankan saat memang diperlukan.
+
+   Di sisi lain, `ApiClient` sebaiknya melempar `ApiException` yang membawa `statusCode` dan `message` alih-alih mengembalikan `null` pada respons HTTP non-2xx. Jika `ApiClient` hanya mengembalikan `null`, lapisan UI tidak dapat membedakan antara daftar yang memang kosong, input tidak valid (`400`), kesalahan server (`500`), atau sesi kedaluwarsa (`401`). Dengan `ApiException`, `ExperienceFormPage` dan `ExperienceDetailScreen` dapat mendeteksi kode `401` secara spesifik untuk menghapus sesi lewat `AuthState.logout()` lalu meminta pengguna login kembali, sedangkan kesalahan lainnya tetap dapat ditampilkan secara informatif melalui `SnackBar`.
+
+3. **Perbandingan `SessionAuthentication` Django dengan `TokenAuthentication` DRF, serta alasan keduanya digunakan pada sistem ini:**
+   `SessionAuthentication` bekerja dengan menyimpan data sesi di sisi server lalu menitipkan `sessionid` pada cookie browser yang otomatis dikirim ulang pada setiap permintaan, lengkap dengan perlindungan CSRF token. Mekanisme ini sangat ideal untuk aplikasi web berbasis browser seperti situs portofolio Django dan Django Admin. Sebaliknya, `TokenAuthentication` milik DRF bersifat *stateless* tanpa bergantung pada cookie atau CSRF. Klien menukar kredensial melalui endpoint `/api/v1/auth/token/` untuk mendapatkan token unik, lalu menyertakan header `Authorization: Token <key>` pada setiap permintaan tulis (`POST`, `PUT`, `PATCH`, `DELETE`).
+
+   Aplikasi `myportofolio_mobile` menggunakan `TokenAuthentication` karena klien mobile native tidak memiliki manajemen cookie browser otomatis seperti web, serta penyimpanan token di memori melalui `AuthState` jauh lebih konsisten di Android, iOS, maupun Web. Sementara itu, `SessionAuthentication` tetap diaktifkan pada backend Django agar pengguna tetap bisa mengakses aplikasi web portofolio, Django Admin, serta DRF Browsable API di browser tanpa terganggu.
+
+4. **Peran job `build` dan `build_apk` dalam `.github/workflows/main.yaml` serta alasan berkas `*.g.dart` dimasukkan ke `.gitignore`:**
+   Pada berkas `.github/workflows/main.yaml`, terdapat dua job yang berjalan secara berurutan:
+   - **`build` (CI):** Menggunakan workflow reusable `VeryGoodOpenSource/very_good_workflows` (`flutter_package.yml@v2`). Di balik layar, job ini menjalankan perintah `setup` (`dart run build_runner build --delete-conflicting-outputs`), memeriksa konsistensi format kode (`dart format`), menjalankan analisis statis (`flutter analyze`), serta mengeksekusi seluruh unit dan widget test (`flutter test`) beserta perhitungan *code coverage* (dengan mengecualikan `**/*.g.dart`).
+   - **`build_apk` (CD):** Memiliki dependensi `needs: build` sehingga hanya dijalankan apabila seluruh pemeriksaan kualitas di job `build` lulus. Job ini memasang dependensi, menjalankan `build_runner`, mengompilasi berkas APK rilis menggunakan `flutter build apk --release`, lalu mengunggah hasilnya sebagai artefak `app-release-apk` melalui `actions/upload-artifact@v4`.
+
+   Berkas `*.g.dart` dimasukkan ke `.gitignore` karena merupakan berkas hasil generasi otomatis (*generated artifact*) yang sepenuhnya deterministik dan dapat direproduksi kapan saja dari berkas model sumber (`project.dart` dan `experience.dart`). Memasukkan berkas hasil generasi ke riwayat Git hanya akan mengotori diff dan memicu *merge conflict* yang tidak perlu. Meskipun CI membutuhkannya sebelum proses analisis dan kompilasi, berkas tersebut dibuat ulang secara otomatis di dalam pipeline melalui perintah `dart run build_runner build --delete-conflicting-outputs` pada tahap `setup` di job `build` maupun langkah pra-kompilasi di job `build_apk`.
+
+#### AI Disclosure & Analisis Kritis Pembelajaran (Tugas 9)
+
+- **Tools yang Digunakan:** Google Gemini sebagai rekan diskusi teknis (*pair-programmer*).
+- **Strategi Prompting:** Saya membagi pengerjaan secara bertahap dimulai dari penyelarasan skema `ExperienceSerializer` di Django, perancangan anotasi `@JsonSerializable` di Flutter, perluasan `ApiClient` termasuk metode `DELETE`, penanganan respons `401` di lapisan UI, hingga penyusunan unit test berbasis `MockClient`.
+- **Analisis Kritis Keterbatasan AI & Perbaikan Manual:**
+  1. **Format Tanggal Antara Dart dan Django:** Draf awal model Dart memetakan `DateTime` ke format ISO-8601 lengkap, padahal `DateField` pada model `Experience` di Django mengharapkan format `YYYY-MM-DD`. Saya menambahkan helper `_formatDateOnly` pada anotasi `@JsonKey` di `lib/models/experience.dart` serta menambahkan validasi urutan tanggal `ended_at >= started_at` pada `ExperienceSerializer` di backend.
+  2. **Kegagalan Analisis Statis pada Berkas Tes Bawaan:** Setelah menyuntikkan `ApiClient` ke konstruktor `MyApp`, `flutter analyze` gagal pada `test/widget_test.dart` karena masih memanggil `MyApp()` tanpa parameter. Saya memperbarui `test/widget_test.dart` agar sesuai dengan halaman beranda `MyPortfolio` serta menambahkan `test/api_client_test.dart` menggunakan `MockClient`.
+  3. **Kendala Lingkungan Lokal:** Pengujian lokal di Windows sempat terhambat oleh `ModuleNotFoundError: No module named 'corsheaders'` di virtual environment Django dan kegagalan mengunduh CanvasKit dari CDN pada Flutter Web. Keduanya saya atasi secara manual dengan memasang ulang `django-cors-headers` melalui `python -m pip` di virtual environment proyek serta menjalankan pengujian web menggunakan flag `--no-web-resources-cdn`.
+
+Link Chat AI (Tugas 9):
+https://share.gemini.google/L5zfw4HK218U
